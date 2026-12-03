@@ -39,7 +39,7 @@
 
 ## 本地仓库与提交
 
-所有游戏都在 `/Users/mac-2312-r/workspace/wwwroot/M-projects/` 下，一目录一仓库，远端均为 `github.com/Raingor/<slug>`，最新提交与工作区均干净：
+所有游戏都在 `/Users/mac-2312-r/workspace/wwwroot/M-projects/games/` 下（2026-11-30 从 M-projects 根及 CC/ 归拢），一目录一仓库，远端均为 `github.com/Raingor/<slug>`，最新提交与工作区均干净：
 
 | slug | HEAD | 线上 |
 | --- | --- | --- |
@@ -57,7 +57,7 @@
 | cognitive-switch | 73005e6 | https://raingor.github.io/cognitive-switch/ |
 | gomoku | 1ec6714 | https://raingor.github.io/gomoku/ |
 
-其余旧游戏仓库（xiaoxiaole、railway-run-pages、game-2048、sudoku、minesweeper、memory-match、sliding-puzzle、sokoban）在上一层目录或邻近目录，规则一致：原生 TS + Vite、`base: './'`、GitHub Pages Actions 部署。
+其余仓库（xiaoxiaole、railway-run、railway-run-mpapp、game-2048、sudoku、minesweeper、memory-match、sliding-puzzle、sokoban）也在同一 `games/` 目录，规则一致：原生 TS + Vite、`base: './'`、GitHub Pages Actions 部署。注意线上「地铁快跑」部署自 railway-run 仓库的 railway-run-pages 发布流程，URL 子路径保持 `railway-run-pages`。
 
 ## 如何改、怎么测
 
