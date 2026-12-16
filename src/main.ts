@@ -97,7 +97,7 @@ app.innerHTML = `
   </header>
   <section class="points-summary wrap" aria-label="乐园积分总览">
     <div class="points-summary-total"><span>当前乐园积分</span><strong id="hub-points-balance">${currentPoints()}</strong><small>分</small></div>
-    <div class="points-summary-rule"><b>100 积分 = 1 元</b><span>每完成一局得 1 分 · 每款游戏每天最多 10 分</span></div>
+    <div class="points-summary-rule"><b>100 积分 = 1 元</b><span>每局完成至少得 10 分 · 每款游戏每天最多 100 分</span></div>
     <p>积分保存在此设备的浏览器中；同一浏览器访问乐园内游戏时共用此积分。100 积分记为 1 元价值，目前仅作本地记录。</p>
   </section>
   <main>
