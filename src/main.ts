@@ -5,6 +5,7 @@ import {
   questionIcon, sparkleIcon, squareIcon, targetIcon, trainIcon,
 } from './icons';
 import './style.css';
+import { currentPoints, POINTS_STORAGE_KEY } from './points';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 
@@ -94,6 +95,11 @@ app.innerHTML = `
     <a class="brand" href="#" aria-label="CC乐园，回到页面顶部"><span class="brand-icon" aria-hidden="true">${playIcon}</span><span>CC乐园<small>CC PLAYGROUND</small></span></a>
     <a class="header-link" href="#games">选一站，出发 <span aria-hidden="true">${trainIcon}</span></a>
   </header>
+  <section class="points-summary wrap" aria-label="乐园积分总览">
+    <div class="points-summary-total"><span>当前乐园积分</span><strong id="hub-points-balance">${currentPoints()}</strong><small>分</small></div>
+    <div class="points-summary-rule"><b>100 积分 = 1 元</b><span>每完成一局得 1 分 · 每款游戏每天最多 10 分</span></div>
+    <p>积分保存在此设备的浏览器中；同一浏览器访问乐园内游戏时共用此积分。100 积分记为 1 元价值，目前仅作本地记录。</p>
+  </section>
   <main>
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy"><p class="eyebrow"><span class="route-symbol" aria-hidden="true">${trainIcon}</span> 开往快乐的列车 · 随时发车</p>
@@ -122,6 +128,11 @@ app.innerHTML = `
     <section class="closing wrap" aria-label="站台寄语"><span class="closing-mark" aria-hidden="true">${sparkleIcon}</span><p>不必赶路，<br><strong>在这里，玩一会儿。</strong></p><span class="closing-en">A LITTLE PLAY.<br>A BETTER DAY.</span></section>
   </main>
   <footer class="site-footer wrap"><span>CC乐园 <span class="footer-dot" aria-hidden="true">·</span> 下一站，开玩</span><a href="#">回到站台顶部 ${trainIcon}</a></footer>`;
+
+window.addEventListener('storage', event => {
+  if (!event.key || event.key === POINTS_STORAGE_KEY) document.querySelector('#hub-points-balance')!.textContent = String(currentPoints());
+});
+window.addEventListener('focus', () => { document.querySelector('#hub-points-balance')!.textContent = String(currentPoints()); });
 
 const cards = [...document.querySelectorAll<HTMLAnchorElement>('[data-game]')];
 const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
